@@ -1,0 +1,591 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Pinyon+Script&family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,600&family=Josefin+Sans:wght@300;700&family=Satisfy&family=Great+Vibes&family=Special+Elite&family=Rye&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#2b1a0e;--parchment:#f5e6c8;--rust:#b5451b;--rose:#c94f6a;
+  --gold:#c9973a;--cream:#fdf3e0;--sepia:#8b6914;--burgundy:#6b1f2a;
+  --sage:#6b7c5c;--dusty:#d4a574;--stamp:#a0522d;--aged:#e8d5a3;
+}
+html{scroll-behavior:smooth}
+body{background:var(--parchment);font-family:'Special Elite',cursive;overflow-x:hidden;width:100%;background-image:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(139,105,20,0.07) 27px,rgba(139,105,20,0.07) 28px)}
+
+/* RETRO EMOJI STAMP */
+.rstamp{display:inline-flex;align-items:center;justify-content:center;background:var(--parchment);border:3px solid var(--sepia);border-radius:4px;padding:4px 6px;box-shadow:2px 2px 0 rgba(139,105,20,0.4),inset 0 0 8px rgba(139,105,20,0.15);position:relative;filter:sepia(0.6) saturate(0.8) contrast(1.1);transition:all 0.3s}
+.rstamp::after{content:'';position:absolute;inset:2px;border:1px dashed rgba(139,105,20,0.35);border-radius:2px;pointer-events:none}
+.rstamp:hover{filter:sepia(0.3) saturate(1.1) contrast(1.15);transform:rotate(-2deg) scale(1.08)}
+.rstamp.lg{padding:8px 10px;border-width:4px;font-size:2rem}
+.rstamp.xl{padding:12px 14px;border-width:5px;font-size:2.8rem}
+.rstamp.sm{padding:3px 5px;border-width:2px;font-size:1rem}
+.rstamp.round{border-radius:50%;width:60px;height:60px;padding:0}
+.rstamp.round.lg{width:75px;height:75px}
+.rstamp.wax{background:var(--rust);border-color:#7a2a10;color:#fff;border-radius:50%;width:50px;height:50px;padding:0;box-shadow:3px 3px 0 rgba(80,20,10,0.5),inset 0 0 10px rgba(0,0,0,0.3);filter:none}
+.rstamp.postage{border:3px solid var(--stamp);border-radius:0;padding:6px 8px;background:var(--aged);position:relative;overflow:hidden}
+.rstamp.postage::before{content:'LOVE MAIL';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-family:'Josefin Sans',sans-serif;font-size:7px;font-weight:700;letter-spacing:0.15em;color:var(--stamp);white-space:nowrap}
+.rstamp.postage::after{content:'';position:absolute;inset:3px;border:1px solid rgba(160,82,45,0.3)}
+
+/* stamp row */
+.stamp-row{display:flex;flex-wrap:wrap;gap:0.8rem;align-items:center}
+
+/* NOISE OVERLAY */
+.noise{position:fixed;inset:0;pointer-events:none;z-index:999;opacity:0.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:200;background:var(--ink);border-bottom:4px double var(--gold);padding:0.7rem clamp(1rem,4vw,3rem);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem}
+.nav-brand{font-family:'Rye',serif;font-size:clamp(1.2rem,3vw,1.8rem);color:var(--gold);letter-spacing:0.08em;text-shadow:2px 2px 0 rgba(0,0,0,0.4)}
+.nav-links{display:flex;gap:clamp(0.8rem,2vw,2rem);flex-wrap:wrap}
+.nav-links a{font-family:'Josefin Sans',sans-serif;font-size:clamp(0.6rem,1.3vw,0.78rem);font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--dusty);text-decoration:none;transition:color 0.3s;padding-bottom:2px;border-bottom:1px solid transparent}
+.nav-links a:hover{color:var(--gold);border-color:var(--gold)}
+.nav-stamps{display:flex;gap:0.4rem}
+.nav-stamps .rstamp{background:transparent;border-color:var(--gold);font-size:1rem;padding:2px 4px;box-shadow:none}
+.nav-stamps .rstamp::after{display:none}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;background:var(--cream);padding:clamp(5rem,8vw,8rem) clamp(1rem,5vw,4rem) clamp(3rem,5vw,4rem);overflow:hidden;display:flex;flex-direction:column;justify-content:center;border-bottom:6px double var(--sepia)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(201,151,58,0.12),transparent 60%),radial-gradient(ellipse at 80% 30%,rgba(181,69,27,0.1),transparent 55%);pointer-events:none}
+.hero-bg-text{position:absolute;font-family:'Abril Fatface',display;font-size:clamp(6rem,22vw,20rem);color:rgba(139,105,20,0.05);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;user-select:none;animation:bgDrift 20s ease-in-out infinite alternate;letter-spacing:0.05em}
+@keyframes bgDrift{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-52%,-48%) scale(1.04)}}
+
+/* scattered stamps bg */
+.scatter{position:absolute;pointer-events:none;overflow:hidden;inset:0}
+.sc-stk{position:absolute;opacity:0.18;filter:sepia(0.8);font-size:clamp(1.2rem,3vw,2.2rem);animation:scFloat ease-in-out infinite alternate;user-select:none}
+@keyframes scFloat{from{transform:translateY(0) rotate(var(--r,0deg))}to{transform:translateY(-10px) rotate(calc(var(--r,0deg)+5deg))}}
+
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,4rem);align-items:center;max-width:1300px;margin:0 auto;width:100%}
+@media(max-width:680px){.hero-grid{grid-template-columns:1fr}}
+
+.hero-pretag{font-family:'Special Elite',cursive;font-size:clamp(0.85rem,1.8vw,1.05rem);color:var(--stamp);letter-spacing:0.12em;display:flex;align-items:center;gap:0.7rem;margin-bottom:0.8rem;animation:fadeUp 0.8s 0.2s both}
+.hero-h1{font-family:'Abril Fatface',display;font-size:clamp(3rem,8vw,6.5rem);color:var(--ink);line-height:1;margin-bottom:0.1rem;animation:fadeUp 0.8s 0.4s both;text-shadow:3px 3px 0 rgba(139,105,20,0.2)}
+.hero-script{font-family:'Pinyon Script',cursive;font-size:clamp(2.5rem,7vw,5.5rem);color:var(--rust);line-height:1.1;display:block;animation:fadeUp 0.8s 0.6s both}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,1.8vw,1.3rem);color:var(--stamp);line-height:1.9;margin-top:1rem;animation:fadeUp 0.8s 0.8s both;border-left:3px solid var(--gold);padding-left:1rem}
+.hero-stamp-row{margin-top:1.4rem;animation:fadeUp 0.8s 1s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* hero card */
+.hero-card-wrap{position:relative;display:flex;justify-content:center;align-items:center;animation:fadeUp 0.8s 0.5s both}
+.card-bg1{position:absolute;width:min(340px,88vw);height:430px;background:var(--aged);border:2px solid var(--sepia);transform:rotate(7deg);top:18px;left:18px;z-index:0;box-shadow:4px 4px 0 rgba(139,105,20,0.3)}
+.card-bg2{position:absolute;width:min(340px,88vw);height:430px;background:#e8d5b0;border:2px solid var(--sepia);transform:rotate(-4deg);top:10px;left:8px;z-index:1;box-shadow:3px 3px 0 rgba(139,105,20,0.2)}
+.letter-card{position:relative;z-index:2;background:var(--parchment);border:3px double var(--sepia);width:min(360px,90vw);padding:clamp(1.5rem,4vw,2.5rem);box-shadow:6px 6px 0 rgba(100,60,20,0.25);background-image:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(139,105,20,0.09) 27px,rgba(139,105,20,0.09) 28px)}
+.lc-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.2rem;border-bottom:2px dashed var(--sepia);padding-bottom:1rem}
+.lc-postmark{border:2px solid var(--rust);border-radius:50%;width:64px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif;font-size:8px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--rust);line-height:1.3}
+.lc-dear{font-family:'Great Vibes',cursive;font-size:clamp(1.8rem,4vw,2.3rem);color:var(--burgundy);margin-bottom:0.8rem}
+.lc-body{font-family:'Special Elite',cursive;font-size:clamp(0.78rem,1.4vw,0.9rem);color:var(--ink);line-height:2;margin-bottom:1rem}
+.lc-sign{font-family:'Pinyon Script',cursive;font-size:clamp(1.6rem,3vw,2.1rem);color:var(--rust);text-align:right;border-top:1px dashed var(--sepia);padding-top:0.8rem;margin-top:0.8rem}
+.lc-stamps-row{display:flex;gap:0.5rem;justify-content:flex-end;margin-top:0.6rem}
+
+/* RULED BAND */
+.ruled-band{background:var(--ink);padding:1rem clamp(1rem,4vw,3rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.8rem;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.rb-text{font-family:'Rye',serif;font-size:clamp(0.9rem,2vw,1.2rem);color:var(--gold);letter-spacing:0.15em}
+.rb-stamps{display:flex;gap:0.6rem;flex-wrap:wrap}
+.rb-stamps .rstamp{background:rgba(255,255,255,0.08);border-color:var(--gold);filter:sepia(0.3)}
+.rb-stamps .rstamp::after{border-color:rgba(201,151,58,0.4)}
+
+/* MARQUEE */
+.marquee-strip{background:var(--rust);padding:0.75rem 0;overflow:hidden;border-top:2px solid #7a2a10;border-bottom:2px solid #7a2a10}
+.marquee-track{display:flex;white-space:nowrap;animation:marqueeScroll 22s linear infinite}
+.marquee-item{font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:clamp(0.7rem,1.3vw,0.85rem);letter-spacing:0.25em;text-transform:uppercase;color:var(--parchment);padding:0 2rem;display:flex;align-items:center;gap:1rem;flex-shrink:0}
+.marquee-sep{color:rgba(245,230,200,0.4);font-size:1.2rem}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* REASONS */
+.sec-reasons{background:var(--cream);padding:clamp(3rem,6vw,5.5rem) clamp(1rem,5vw,4rem);position:relative;overflow:hidden;border-bottom:6px double var(--sepia)}
+.sec-reasons::before{content:'';position:absolute;top:0;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,var(--rust) 0,var(--rust) 20px,var(--gold) 20px,var(--gold) 40px,var(--sepia) 40px,var(--sepia) 60px)}
+
+.sec-header{text-align:center;margin-bottom:clamp(2rem,4vw,3.5rem);position:relative}
+.sec-eyebrow{font-family:'Special Elite',cursive;font-size:clamp(0.8rem,1.5vw,0.95rem);color:var(--stamp);letter-spacing:0.2em;text-transform:uppercase;display:block;margin-bottom:0.5rem}
+.sec-title{font-family:'Abril Fatface',display;font-size:clamp(2.2rem,6vw,4.5rem);color:var(--ink);line-height:1;text-shadow:3px 3px 0 rgba(139,105,20,0.15)}
+.sec-script{font-family:'Pinyon Script',cursive;font-size:clamp(2rem,4.5vw,3.2rem);color:var(--rust);display:block;line-height:1.2}
+.sec-divider{display:flex;align-items:center;justify-content:center;gap:1rem;margin:1rem 0}
+.sdl{width:clamp(40px,8vw,100px);height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0,var(--gold) 6px,transparent 6px,transparent 10px)}
+.sdi{font-family:'Special Elite',cursive;color:var(--gold);font-size:1.1rem}
+
+.reasons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(1rem,2.5vw,1.6rem)}
+.r-card{background:var(--parchment);border:2px solid var(--sepia);padding:clamp(1.3rem,3vw,1.8rem);position:relative;overflow:hidden;transition:all 0.35s cubic-bezier(.34,1.56,.64,1);cursor:default;background-image:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(139,105,20,0.07) 27px,rgba(139,105,20,0.07) 28px)}
+.r-card::before{content:'';position:absolute;inset:4px;border:1px dashed rgba(139,105,20,0.25);pointer-events:none}
+.r-card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:6px 6px 0 rgba(100,60,20,0.2);border-color:var(--rust)}
+.r-card-num{position:absolute;top:10px;right:14px;font-family:'Abril Fatface',display;font-size:4.5rem;color:rgba(139,105,20,0.08);line-height:1}
+.r-card-icon-wrap{position:relative;z-index:1;margin-bottom:0.9rem}
+.r-card-title{font-family:'Rye',serif;font-size:clamp(0.95rem,1.8vw,1.1rem);color:var(--ink);margin-bottom:0.5rem;position:relative;z-index:1;letter-spacing:0.04em}
+.r-card-text{font-family:'Special Elite',cursive;font-size:clamp(0.78rem,1.3vw,0.88rem);color:var(--stamp);line-height:1.8;position:relative;z-index:1}
+.r-card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:1rem;border-top:1px dashed var(--sepia);padding-top:0.8rem;position:relative;z-index:1}
+.r-card-tag{font-family:'Josefin Sans',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--rust);border:1px solid var(--rust);padding:0.2rem 0.6rem}
+
+/* STORY */
+.sec-story{background:var(--aged);padding:clamp(3rem,6vw,5.5rem) clamp(1rem,5vw,4rem);position:relative;overflow:hidden;border-bottom:6px double var(--sepia)}
+.story-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start;max-width:1300px;margin:0 auto}
+@media(max-width:700px){.story-layout{grid-template-columns:1fr}}
+
+.timeline{margin-top:2rem;position:relative;padding-left:clamp(1.5rem,4vw,2.5rem)}
+.tl-border{position:absolute;left:0;top:0;bottom:0;width:3px;background:repeating-linear-gradient(180deg,var(--rust) 0,var(--rust) 10px,transparent 10px,transparent 18px)}
+.tl-item{margin-bottom:2.2rem;position:relative;opacity:0;transform:translateX(-20px);transition:all 0.5s}
+.tl-item.vis{opacity:1;transform:translateX(0)}
+.tl-dot{position:absolute;left:calc(-1 * clamp(1.5rem,4vw,2.5rem) - 6px);top:4px;width:15px;height:15px;border-radius:50%;background:var(--rust);border:3px solid var(--cream);box-shadow:0 0 0 3px var(--rust)}
+.tl-date{font-family:'Special Elite',cursive;font-size:clamp(0.72rem,1.2vw,0.82rem);color:var(--rust);letter-spacing:0.1em;margin-bottom:0.15rem}
+.tl-title{font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:clamp(0.95rem,1.6vw,1.1rem);color:var(--ink)}
+.tl-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(0.88rem,1.4vw,1rem);color:var(--stamp);margin-top:0.2rem;line-height:1.6}
+
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mos{border:3px solid var(--sepia);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--parchment);background-image:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(139,105,20,0.07) 27px,rgba(139,105,20,0.07) 28px);animation:mosDrift ease-in-out infinite alternate}
+@keyframes mosDrift{from{transform:rotate(var(--r,0deg)) translateY(0)}to{transform:rotate(var(--r,0deg)) translateY(-6px)}}
+.mos::after{content:attr(data-label);position:absolute;bottom:0;left:0;right:0;background:var(--ink);color:var(--parchment);font-family:'Special Elite',cursive;font-size:clamp(0.6rem,1.2vw,0.72rem);letter-spacing:0.1em;padding:0.35rem;text-align:center;text-transform:uppercase}
+.mos::before{content:'';position:absolute;inset:4px;border:1px dashed rgba(139,105,20,0.3);pointer-events:none;z-index:1}
+.mos1{height:clamp(120px,18vw,175px);grid-column:span 2;--r:-0.5deg;animation-duration:3s;font-size:clamp(2rem,5vw,3.5rem)}
+.mos2{height:clamp(100px,15vw,145px);--r:0.8deg;animation-duration:4s;font-size:clamp(1.8rem,4vw,3rem)}
+.mos3{height:clamp(100px,15vw,145px);--r:-1deg;animation-duration:3.5s;font-size:clamp(1.8rem,4vw,3rem)}
+.mos4{height:clamp(100px,15vw,145px);--r:1deg;animation-duration:2.8s;font-size:clamp(1.8rem,4vw,3rem)}
+.mos5{height:clamp(100px,15vw,145px);--r:-0.5deg;animation-duration:3.2s;font-size:clamp(1.8rem,4vw,3rem)}
+.mos-inner{display:flex;flex-direction:column;align-items:center;gap:0.4rem;position:relative;z-index:2;padding-bottom:1.8rem}
+.mos-inner .rstamp{filter:sepia(0.5) saturate(0.9)}
+
+/* QUOTE BAND */
+.quote-band{background:var(--ink);padding:clamp(3rem,6vw,5rem) clamp(1.5rem,6vw,5rem);position:relative;overflow:hidden;text-align:center;border-top:4px double var(--gold);border-bottom:4px double var(--gold)}
+.qb-corner{position:absolute;font-family:'Pinyon Script',cursive;font-size:clamp(6rem,12vw,11rem);color:rgba(201,151,58,0.12);line-height:1}
+.qb-corner.tl{top:0;left:1rem}
+.qb-corner.br{bottom:-2rem;right:1rem}
+.qb-eyebrow{font-family:'Josefin Sans',sans-serif;font-size:clamp(0.62rem,1.2vw,0.78rem);font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;display:block}
+.qb-text{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.2rem,2.8vw,1.9rem);color:var(--parchment);line-height:1.8;max-width:800px;margin:0 auto;position:relative;z-index:1}
+.qb-sig{font-family:'Great Vibes',cursive;font-size:clamp(1.8rem,4vw,2.8rem);color:var(--gold);margin-top:1.5rem;display:block}
+.qb-stamps{display:flex;justify-content:center;gap:0.8rem;margin-top:1.5rem;flex-wrap:wrap}
+.qb-stamps .rstamp{background:rgba(245,230,200,0.1);border-color:var(--gold);filter:sepia(0.2)}
+
+/* COUNTDOWN */
+.sec-countdown{background:var(--rust);padding:clamp(3rem,5vw,5rem) clamp(1rem,5vw,4rem);text-align:center;position:relative;overflow:hidden;border-top:4px double #7a2a10;border-bottom:4px double #7a2a10}
+.sec-countdown::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,0.06) 0,rgba(0,0,0,0.06) 1px,transparent 1px,transparent 16px)}
+.cd-eyebrow{font-family:'Special Elite',cursive;font-size:clamp(0.8rem,1.5vw,0.95rem);color:rgba(245,230,200,0.7);letter-spacing:0.2em;text-transform:uppercase;display:block;margin-bottom:0.4rem}
+.cd-title{font-family:'Abril Fatface',display;font-size:clamp(2rem,5vw,3.5rem);color:var(--parchment);text-shadow:3px 3px 0 rgba(0,0,0,0.3)}
+.cd-script{font-family:'Pinyon Script',cursive;font-size:clamp(1.5rem,3.5vw,2.5rem);color:rgba(245,230,200,0.7);display:block;margin-bottom:2rem}
+.cd-blocks{display:flex;gap:clamp(0.8rem,2vw,1.5rem);justify-content:center;flex-wrap:wrap}
+.cd-block{background:rgba(245,230,200,0.15);border:3px double rgba(245,230,200,0.5);padding:clamp(1rem,3vw,1.8rem) clamp(1.2rem,3.5vw,2.5rem);min-width:clamp(90px,15vw,130px);position:relative}
+.cd-block::before{content:'';position:absolute;inset:4px;border:1px dashed rgba(245,230,200,0.2)}
+.cd-block-icon{font-size:1.4rem;filter:sepia(0.5) saturate(0.8);display:block;margin-bottom:0.3rem}
+.cd-num{font-family:'Abril Fatface',display;font-size:clamp(2rem,5vw,3.2rem);color:var(--parchment);display:block;line-height:1;text-shadow:2px 2px 0 rgba(0,0,0,0.3)}
+.cd-lbl{font-family:'Josefin Sans',sans-serif;font-size:clamp(0.58rem,1.1vw,0.72rem);font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,230,200,0.6);margin-top:0.3rem}
+
+/* PROMISES */
+.sec-promises{background:var(--parchment);padding:clamp(3rem,6vw,5.5rem) clamp(1rem,5vw,4rem);position:relative;overflow:hidden;border-bottom:6px double var(--sepia);background-image:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(139,105,20,0.07) 27px,rgba(139,105,20,0.07) 28px)}
+.promises-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:clamp(1rem,2.5vw,1.5rem);max-width:1300px;margin:0 auto}
+.p-card{background:var(--cream);border:2px solid var(--sepia);padding:clamp(1.3rem,3vw,1.8rem);position:relative;overflow:hidden;transition:all 0.4s cubic-bezier(.34,1.56,.64,1)}
+.p-card::before{content:'';position:absolute;inset:5px;border:1px dashed rgba(139,105,20,0.2)}
+.p-card::after{content:attr(data-corner);position:absolute;bottom:8px;right:12px;font-size:2rem;opacity:0.12;filter:sepia(1);transform:rotate(15deg)}
+.p-card:hover{transform:translateY(-8px) rotate(0.5deg);box-shadow:6px 6px 0 rgba(100,60,20,0.18);border-color:var(--rust)}
+.p-icon-block{display:flex;align-items:center;gap:0.8rem;margin-bottom:1rem}
+.p-title{font-family:'Rye',serif;font-size:clamp(0.85rem,1.6vw,1rem);color:var(--ink);margin-bottom:0.5rem;letter-spacing:0.03em}
+.p-text{font-family:'Special Elite',cursive;font-size:clamp(0.76rem,1.3vw,0.86rem);color:var(--stamp);line-height:1.8}
+.p-footer{margin-top:1rem;padding-top:0.8rem;border-top:1px dashed var(--sepia);display:flex;gap:0.4rem}
+
+/* NOTE */
+.sec-note{background:var(--aged);padding:clamp(3rem,6vw,5.5rem) clamp(1rem,5vw,4rem);position:relative;overflow:hidden;border-bottom:6px double var(--sepia)}
+.note-paper{max-width:min(800px,95%);margin:0 auto;background:var(--parchment);border:3px double var(--sepia);padding:clamp(2rem,5vw,3.5rem);position:relative;box-shadow:8px 8px 0 rgba(100,60,20,0.15);background-image:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(139,105,20,0.09) 27px,rgba(139,105,20,0.09) 28px)}
+.note-paper::before{content:'';position:absolute;inset:6px;border:1px dashed rgba(139,105,20,0.25);pointer-events:none}
+.note-tape{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:clamp(70px,15vw,110px);height:24px;background:rgba(201,151,58,0.45);border-radius:2px}
+.note-corner-stamps{display:flex;justify-content:space-between;margin-bottom:1.2rem}
+.note-title{font-family:'Great Vibes',cursive;font-size:clamp(2rem,5vw,3.2rem);color:var(--burgundy);text-align:center;margin-bottom:1.5rem}
+.note-body{font-family:'Special Elite',cursive;font-size:clamp(0.82rem,1.5vw,0.95rem);color:var(--ink);line-height:2;margin-bottom:1rem}
+.note-ps{font-family:'Satisfy',cursive;font-size:clamp(1rem,1.8vw,1.2rem);color:var(--rust);margin-top:1.5rem;border-top:2px dashed var(--sepia);padding-top:0.8rem}
+.note-footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:1.2rem;flex-wrap:wrap;gap:0.8rem}
+.note-sign{font-family:'Pinyon Script',cursive;font-size:clamp(1.8rem,4vw,2.5rem);color:var(--rust)}
+.note-bottom-stamps{display:flex;gap:0.5rem;flex-wrap:wrap}
+
+/* FOOTER */
+.site-footer{background:var(--ink);padding:clamp(3rem,5vw,4.5rem) clamp(1rem,5vw,3rem);text-align:center;position:relative;overflow:hidden;border-top:6px double var(--gold)}
+.footer-pattern{position:absolute;inset:0;opacity:0.05;background:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 1px,transparent 14px)}
+.footer-big{font-family:'Pinyon Script',cursive;font-size:clamp(3rem,8vw,6rem);color:var(--gold);position:relative;z-index:1;line-height:1.1;text-shadow:3px 3px 0 rgba(0,0,0,0.3)}
+.footer-sub{font-family:'Special Elite',cursive;font-size:clamp(0.7rem,1.3vw,0.88rem);letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,230,200,0.4);margin-top:0.5rem;position:relative;z-index:1}
+.footer-stamp-row{display:flex;justify-content:center;gap:0.7rem;margin-top:1.5rem;position:relative;z-index:1;flex-wrap:wrap}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.6s,transform 0.6s}
+.reveal.vis{opacity:1;transform:translateY(0)}
+</style>
+
+<div class="noise"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">Mon Amour</div>
+  <div class="nav-links">
+    <a href="#reasons">Why You</a>
+    <a href="#story">Our Story</a>
+    <a href="#promises">Promises</a>
+    <a href="#note">Love Note</a>
+  </div>
+  <div class="nav-stamps">
+    <div class="rstamp sm">💌</div>
+    <div class="rstamp sm">🌹</div>
+    <div class="rstamp sm">💋</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">LOVE</div>
+  <div class="scatter">
+    <div class="sc-stk" style="top:8%;left:2%;--r:-15deg;animation-duration:3s;font-size:clamp(1.5rem,4vw,2.8rem)">💌</div>
+    <div class="sc-stk" style="top:15%;right:3%;--r:20deg;animation-duration:4s;font-size:clamp(1.2rem,3vw,2.2rem)">🌹</div>
+    <div class="sc-stk" style="top:35%;left:1%;--r:10deg;animation-duration:3.5s;font-size:clamp(1.2rem,3vw,2rem)">💋</div>
+    <div class="sc-stk" style="bottom:25%;left:3%;--r:-8deg;animation-duration:2.8s;font-size:clamp(1rem,2.5vw,1.8rem)">🎀</div>
+    <div class="sc-stk" style="bottom:18%;right:2%;--r:25deg;animation-duration:4.5s;font-size:clamp(1rem,2.5vw,1.8rem)">🌸</div>
+    <div class="sc-stk" style="top:55%;right:1%;--r:-12deg;animation-duration:3.2s;font-size:clamp(1.2rem,3vw,2rem)">✨</div>
+    <div class="sc-stk" style="top:70%;left:1%;--r:18deg;animation-duration:3.8s;font-size:clamp(1rem,2.5vw,1.8rem)">🦋</div>
+    <div class="sc-stk" style="top:42%;right:0.5%;--r:-5deg;animation-duration:5s;font-size:clamp(1rem,2.5vw,1.8rem)">⭐</div>
+  </div>
+
+  <div class="hero-grid">
+    <div>
+      <div class="hero-pretag">
+        <div class="rstamp sm">💌</div>
+        A telegram from the heart &nbsp;
+        <div class="rstamp sm">🌹</div>
+      </div>
+      <h1 class="hero-h1">You Are</h1>
+      <span class="hero-script">My Everything</span>
+      <p class="hero-sub">Every morning I wake up grateful for the universe conspiring to bring you into my world. You are every answered prayer and so much more.</p>
+      <div class="hero-stamp-row">
+        <div class="stamp-row">
+          <div class="rstamp postage" style="font-size:1.8rem">💌</div>
+          <div class="rstamp postage" style="font-size:1.8rem">🌹</div>
+          <div class="rstamp postage" style="font-size:1.8rem">💋</div>
+          <div class="rstamp postage" style="font-size:1.8rem">🎀</div>
+          <div class="rstamp postage" style="font-size:1.8rem">🌸</div>
+          <div class="rstamp postage" style="font-size:1.8rem">✨</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card-wrap">
+      <div class="card-bg1"></div>
+      <div class="card-bg2"></div>
+      <div class="letter-card">
+        <div class="lc-header">
+          <div>
+            <div style="font-family:'Special Elite',cursive;font-size:0.7rem;color:var(--stamp);letter-spacing:0.15em;text-transform:uppercase">Personal &amp; Sealed</div>
+            <div style="font-family:'Rye',serif;font-size:1rem;color:var(--ink);margin-top:2px">Love Letter Co.</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.4rem">
+            <div class="rstamp postage" style="font-size:1.4rem">💌</div>
+            <div class="lc-postmark">LOVE<br>MAIL<br>♥</div>
+          </div>
+        </div>
+        <div class="lc-dear">My Dearest,</div>
+        <p class="lc-body">I never knew what home felt like until I found it in your smile. You are the poem I never knew how to write, the song that was always playing in my heart but never had words.<br><br>With you, every ordinary moment becomes something magical. Every day feels like a gift I did not know I deserved.</p>
+        <div class="lc-sign">Forever yours ✦</div>
+        <div class="lc-stamps-row">
+          <div class="rstamp sm">💋</div>
+          <div class="rstamp sm">🌹</div>
+          <div class="rstamp sm">🎀</div>
+          <div class="rstamp wax" style="font-size:1.2rem">♥</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RULED BAND -->
+<div class="ruled-band">
+  <div class="rb-text">Est. The Day We Met &nbsp; ✦ &nbsp; Since Forever</div>
+  <div class="rb-stamps">
+    <div class="rstamp" style="font-size:1.3rem">💌</div>
+    <div class="rstamp" style="font-size:1.3rem">🌹</div>
+    <div class="rstamp" style="font-size:1.3rem">💋</div>
+    <div class="rstamp" style="font-size:1.3rem">🦋</div>
+    <div class="rstamp" style="font-size:1.3rem">🌸</div>
+    <div class="rstamp" style="font-size:1.3rem">✨</div>
+    <div class="rstamp" style="font-size:1.3rem">🎀</div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="mtrack"></div>
+</div>
+
+<!-- REASONS -->
+<section class="sec-reasons" id="reasons">
+  <div class="sec-header reveal">
+    <span class="sec-eyebrow">✦ a thousand reasons, here are a few ✦</span>
+    <div class="sec-title">Why I Love You</div>
+    <span class="sec-script">Let me count the ways</span>
+    <div class="sec-divider"><div class="sdl"></div><div class="sdi">♥</div><div class="sdl"></div></div>
+  </div>
+  <div class="reasons-grid">
+    <div class="r-card reveal" style="transition-delay:0.05s">
+      <div class="r-card-num">01</div>
+      <div class="r-card-icon-wrap"><div class="rstamp lg round">😄</div></div>
+      <div class="r-card-title">Your Laugh</div>
+      <p class="r-card-text">The way your laughter fills every room and makes everything lighter. My absolute favorite sound in the universe.</p>
+      <div class="r-card-footer"><span class="r-card-tag">Pure Magic</span><div class="rstamp sm">🌟</div></div>
+    </div>
+    <div class="r-card reveal" style="transition-delay:0.1s">
+      <div class="r-card-num">02</div>
+      <div class="r-card-icon-wrap"><div class="rstamp lg round">🌸</div></div>
+      <div class="r-card-title">Your Kindness</div>
+      <p class="r-card-text">You have the most beautiful heart. The way you care for everyone makes me fall in love with you a hundred times a day.</p>
+      <div class="r-card-footer"><span class="r-card-tag">Endless Warmth</span><div class="rstamp sm">💫</div></div>
+    </div>
+    <div class="r-card reveal" style="transition-delay:0.15s">
+      <div class="r-card-num">03</div>
+      <div class="r-card-icon-wrap"><div class="rstamp lg round">🦋</div></div>
+      <div class="r-card-title">Your Strength</div>
+      <p class="r-card-text">You face every storm with grace that leaves me breathless. You inspire me daily to be better.</p>
+      <div class="r-card-footer"><span class="r-card-tag">My Hero</span><div class="rstamp sm">🌹</div></div>
+    </div>
+    <div class="r-card reveal" style="transition-delay:0.2s">
+      <div class="r-card-num">04</div>
+      <div class="r-card-icon-wrap"><div class="rstamp lg round">🌙</div></div>
+      <div class="r-card-title">Late Night Talks</div>
+      <p class="r-card-text">Those conversations past midnight when we lose track of time entirely, just existing in our own perfect world.</p>
+      <div class="r-card-footer"><span class="r-card-tag">Our World</span><div class="rstamp sm">✨</div></div>
+    </div>
+    <div class="r-card reveal" style="transition-delay:0.25s">
+      <div class="r-card-num">05</div>
+      <div class="r-card-icon-wrap"><div class="rstamp lg round">👁️</div></div>
+      <div class="r-card-title">How You See</div>
+      <p class="r-card-text">You find beauty in the smallest things. Through your eyes the whole world looks like a painting worth treasuring.</p>
+      <div class="r-card-footer"><span class="r-card-tag">Beautiful Soul</span><div class="rstamp sm">🎀</div></div>
+    </div>
+    <div class="r-card reveal" style="transition-delay:0.3s">
+      <div class="r-card-num">06</div>
+      <div class="r-card-icon-wrap"><div class="rstamp lg round">💌</div></div>
+      <div class="r-card-title">Just Being You</div>
+      <p class="r-card-text">Every quirk, every imperfection, every spontaneous moment of you being unapologetically yourself. Endlessly in love.</p>
+      <div class="r-card-footer"><span class="r-card-tag">Completely You</span><div class="rstamp sm">💋</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="sec-story" id="story">
+  <div class="sec-header reveal">
+    <span class="sec-eyebrow">✦ the chapters of us ✦</span>
+    <div class="sec-title">Our Beautiful</div>
+    <span class="sec-script">Story</span>
+    <div class="sec-divider"><div class="sdl"></div><div class="sdi">♥</div><div class="sdl"></div></div>
+  </div>
+  <div class="story-layout">
+    <div>
+      <p style="font-family:'Special Elite',cursive;font-size:clamp(0.82rem,1.5vw,0.95rem);color:var(--stamp);line-height:2;border-left:4px double var(--sepia);padding-left:1rem">Every love story is beautiful, but ours is my absolute favorite. Built one memory at a time, one laugh at a time, one quiet evening at a time.</p>
+      <div class="timeline">
+        <div class="tl-border"></div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.2rem">
+            <div class="tl-date">The beginning...</div>
+            <div class="rstamp sm">💌</div>
+          </div>
+          <div class="tl-title">The moment I first saw you</div>
+          <div class="tl-sub">Something inside me whispered: there she is.</div>
+        </div>
+        <div class="tl-item reveal" style="transition-delay:0.1s">
+          <div class="tl-dot"></div>
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.2rem">
+            <div class="tl-date">Our first adventure</div>
+            <div class="rstamp sm">🌸</div>
+          </div>
+          <div class="tl-title">Getting lost, finding something beautiful</div>
+          <div class="tl-sub">I realized I never wanted to be found without you.</div>
+        </div>
+        <div class="tl-item reveal" style="transition-delay:0.2s">
+          <div class="tl-dot"></div>
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.2rem">
+            <div class="tl-date">Quiet Sunday mornings</div>
+            <div class="rstamp sm">☕</div>
+          </div>
+          <div class="tl-title">Home is a person. That person is you.</div>
+          <div class="tl-sub">Coffee, sunlight, you. My definition of perfect.</div>
+        </div>
+        <div class="tl-item reveal" style="transition-delay:0.3s">
+          <div class="tl-dot"></div>
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.2rem">
+            <div class="tl-date">Every day since...</div>
+            <div class="rstamp sm">🌙</div>
+          </div>
+          <div class="tl-title">Falling deeper with every moment</div>
+          <div class="tl-sub">And I intend to keep falling, forever.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="mosaic">
+        <div class="mos mos1" data-label="Our first hello"><div class="mos-inner"><div class="rstamp xl">💌</div></div></div>
+        <div class="mos mos2" data-label="Sunny days"><div class="mos-inner"><div class="rstamp lg">🌻</div></div></div>
+        <div class="mos mos3" data-label="Nature walks"><div class="mos-inner"><div class="rstamp lg">🍃</div></div></div>
+        <div class="mos mos4" data-label="Starry nights"><div class="mos-inner"><div class="rstamp lg">🌙</div></div></div>
+        <div class="mos mos5" data-label="Forever moments"><div class="mos-inner"><div class="rstamp lg">🌹</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE BAND -->
+<div class="quote-band">
+  <div class="qb-corner tl">"</div>
+  <div class="qb-corner br">"</div>
+  <span class="qb-eyebrow">✦ from my heart to yours ✦</span>
+  <p class="qb-text">In a world full of noise and rush, you are my quiet place. You are the warmth on cold mornings, the comfort on hard days, the joy that makes ordinary life feel like a beautiful dream. I choose you, again and again, in every version of every life.</p>
+  <span class="qb-sig">With all my heart</span>
+  <div class="qb-stamps">
+    <div class="rstamp" style="font-size:1.5rem">💌</div>
+    <div class="rstamp" style="font-size:1.5rem">🌹</div>
+    <div class="rstamp" style="font-size:1.5rem">💋</div>
+    <div class="rstamp" style="font-size:1.5rem">🦋</div>
+    <div class="rstamp" style="font-size:1.5rem">🎀</div>
+    <div class="rstamp" style="font-size:1.5rem">✨</div>
+    <div class="rstamp" style="font-size:1.5rem">🌸</div>
+    <div class="rstamp" style="font-size:1.5rem">⭐</div>
+  </div>
+</div>
+
+<!-- COUNTDOWN -->
+<section class="sec-countdown">
+  <span class="cd-eyebrow">✦ we have been in love for ✦</span>
+  <div class="cd-title">Every Moment</div>
+  <span class="cd-script">Treasured forever</span>
+  <div class="cd-blocks">
+    <div class="cd-block">
+      <span class="cd-block-icon">📅</span>
+      <span class="cd-num" id="cdDays">365</span>
+      <div class="cd-lbl">Days Together</div>
+    </div>
+    <div class="cd-block">
+      <span class="cd-block-icon">⏰</span>
+      <span class="cd-num" id="cdHours">8760</span>
+      <div class="cd-lbl">Hours of Love</div>
+    </div>
+    <div class="cd-block">
+      <span class="cd-block-icon">🌙</span>
+      <span class="cd-num" id="cdMin">525k</span>
+      <div class="cd-lbl">Minutes of Joy</div>
+    </div>
+    <div class="cd-block">
+      <span class="cd-block-icon">💌</span>
+      <span class="cd-num">&#8734;</span>
+      <div class="cd-lbl">Always Yours</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISES -->
+<section class="sec-promises" id="promises">
+  <div class="sec-header reveal">
+    <span class="sec-eyebrow">✦ words i mean with every breath ✦</span>
+    <div class="sec-title">My Promises</div>
+    <span class="sec-script">To you, always</span>
+    <div class="sec-divider"><div class="sdl"></div><div class="sdi">♥</div><div class="sdl"></div></div>
+  </div>
+  <div class="promises-grid">
+    <div class="p-card reveal" data-corner="🏠" style="transition-delay:0.05s">
+      <div class="p-icon-block"><div class="rstamp round lg">🏠</div><div class="p-title">I promise to be your safe place</div></div>
+      <p class="p-text">A shelter in every storm, a constant through every change. You will never face anything alone.</p>
+      <div class="p-footer"><div class="rstamp sm">💌</div><div class="rstamp sm">🌹</div><div class="rstamp sm">✨</div></div>
+    </div>
+    <div class="p-card reveal" data-corner="💫" style="transition-delay:0.1s">
+      <div class="p-icon-block"><div class="rstamp round lg">💫</div><div class="p-title">I promise to keep choosing you</div></div>
+      <p class="p-text">Not just on the easy days, but especially on the hard ones. Every morning I choose you all over again.</p>
+      <div class="p-footer"><div class="rstamp sm">🌸</div><div class="rstamp sm">🎀</div><div class="rstamp sm">💋</div></div>
+    </div>
+    <div class="p-card reveal" data-corner="😊" style="transition-delay:0.15s">
+      <div class="p-icon-block"><div class="rstamp round lg">😊</div><div class="p-title">I promise to make you smile</div></div>
+      <p class="p-text">Through the darkest nights and brightest mornings, I will be the reason you laugh every single day.</p>
+      <div class="p-footer"><div class="rstamp sm">🌟</div><div class="rstamp sm">🦋</div><div class="rstamp sm">🌙</div></div>
+    </div>
+    <div class="p-card reveal" data-corner="🕊️" style="transition-delay:0.2s">
+      <div class="p-icon-block"><div class="rstamp round lg">🕊️</div><div class="p-title">I promise to love you more</div></div>
+      <p class="p-text">More than yesterday, always growing, never stopping. My love for you has no ceiling and no end.</p>
+      <div class="p-footer"><div class="rstamp sm">💌</div><div class="rstamp sm">🌹</div><div class="rstamp sm">💋</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTE -->
+<section class="sec-note" id="note">
+  <div class="sec-header reveal" style="margin-bottom:2.5rem">
+    <span class="sec-eyebrow">✦ written just for you ✦</span>
+    <div class="sec-title">A Little Note</div>
+    <span class="sec-script">From my heart</span>
+    <div class="sec-divider"><div class="sdl"></div><div class="sdi">♥</div><div class="sdl"></div></div>
+  </div>
+  <div class="note-paper reveal">
+    <div class="note-tape"></div>
+    <div class="note-corner-stamps">
+      <div style="display:flex;gap:0.4rem">
+        <div class="rstamp postage" style="font-size:1.4rem">💌</div>
+        <div class="rstamp postage" style="font-size:1.4rem">🌹</div>
+      </div>
+      <div style="display:flex;gap:0.4rem">
+        <div class="rstamp postage" style="font-size:1.4rem">💋</div>
+        <div class="rstamp postage" style="font-size:1.4rem">🎀</div>
+      </div>
+    </div>
+    <div class="note-title">My Love,</div>
+    <p class="note-body">I want you to know that every time I look at you, I feel something I cannot put into words, but I will try every single day for the rest of my life.<br><br>You are not just the love of my life. You are the reason I believe in magic, in coincidences that feel like destiny, in the kind of love that people write songs about.<br><br>I love the way you sleep, the way you talk with your hands, the face you make when something surprises you. I love every version of you, even the ones you do not love yourself.<br><br>Please never forget that you are someone's whole entire world. You are mine.</p>
+    <div class="note-ps">P.S. I love you more than all the stars. And that is not even close to enough. ♥</div>
+    <div class="note-footer">
+      <div class="note-sign">Forever Yours</div>
+      <div class="note-bottom-stamps">
+        <div class="rstamp sm">🌸</div>
+        <div class="rstamp sm">💌</div>
+        <div class="rstamp sm">🦋</div>
+        <div class="rstamp sm">✨</div>
+        <div class="rstamp sm">🌹</div>
+        <div class="rstamp wax" style="font-size:1.1rem">♥</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-pattern"></div>
+  <div class="footer-big">Forever Yours</div>
+  <div class="footer-sub">Written with every bit of love, sealed with a kiss</div>
+  <div class="footer-stamp-row">
+    <div class="rstamp lg">💌</div>
+    <div class="rstamp lg">🌹</div>
+    <div class="rstamp lg">💋</div>
+    <div class="rstamp lg">🦋</div>
+    <div class="rstamp lg">🌸</div>
+    <div class="rstamp lg">✨</div>
+    <div class="rstamp lg">🎀</div>
+    <div class="rstamp lg">⭐</div>
+    <div class="rstamp wax" style="font-size:1.4rem;width:60px;height:60px">♥</div>
+  </div>
+</footer>
+
+<script>
+const marqueeWords=[
+  {t:'Send with Love',i:'💌'},{t:'You Are Mine',i:'🌹'},{t:'Mon Coeur',i:'💋'},
+  {t:'Je T\'aime',i:'🎀'},{t:'My Forever',i:'🌸'},{t:'Always You',i:'✨'},
+  {t:'Only You',i:'🦋'},{t:'Tu Es Parfaite',i:'⭐'},{t:'Heart of Mine',i:'💌'},
+];
+const track=document.getElementById('mtrack');
+let html='';
+for(let i=0;i<4;i++)marqueeWords.forEach(w=>{
+  html+=`<div class="marquee-item"><span style="filter:sepia(0.5) saturate(0.8);font-size:1rem">${w.i}</span>${w.t}<span class="marquee-sep">✦</span></div>`;
+});
+track.innerHTML=html;
+
+const start=new Date('2024-01-01');
+function updateCd(){
+  const now=new Date();
+  const diff=Math.max(0,now-start);
+  const days=Math.floor(diff/86400000);
+  const d=document.getElementById('cdDays');
+  const h=document.getElementById('cdHours');
+  const m=document.getElementById('cdMin');
+  if(d)d.textContent=days.toLocaleString();
+  if(h)h.textContent=(days*24).toLocaleString();
+  if(m){const mins=days*1440;m.textContent=mins>999999?(Math.round(mins/1000)+'k'):mins.toLocaleString();}
+}
+updateCd();
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')});
+},{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal,.tl-item').forEach(el=>obs.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
